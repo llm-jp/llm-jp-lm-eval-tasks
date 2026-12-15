@@ -11,9 +11,10 @@
 | --- | --- | --- | --- | --- |
 | [JamC-QA](https://huggingface.co/datasets/sbintuitions/JamC-QA) | Multiple-choice questions on knowledge specific to Japan, such as culture, customs, geography, history and law | 2,309 | `llmjp_jamcqa` | CC BY-SA 4.0 |
 | [JMMLU](https://github.com/nlp-waseda/JMMLU) | Japanese version of MMLU: multiple-choice questions over 53 subjects | 7,097 | `llmjp_jmmlu` | CC BY-SA 4.0 |
+| [JEMHopQA](https://github.com/aiishii/JEMHopQA) | Multi-hop questions with short free-form answers, scored by character-level F1 | 120 | `llmjp_jemhopqa` | CC BY-SA 4.0 |
 
-Both tasks use the prompts and scoring of [llm-jp-eval](https://github.com/llm-jp/llm-jp-eval) v2.1.3.
-The data is downloaded from its original source on first use.
+All tasks use the prompts and scoring of [llm-jp-eval](https://github.com/llm-jp/llm-jp-eval) v2.1.3.
+The data is downloaded on first use.
 
 ## Usage
 
@@ -27,5 +28,5 @@ lm_eval --model local-chat-completions \
   --model_args model=MODEL,base_url=https://HOST/v1/chat/completions \
   --apply_chat_template \
   --include_path llm-jp-lm-eval-tasks/tasks \
-  --tasks llmjp_jamcqa,llmjp_jmmlu
+  --tasks llmjp_jamcqa,llmjp_jmmlu,llmjp_jemhopqa
 ```
